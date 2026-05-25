@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AG Tech</title>
+<link rel="icon" href="https://ik.imagekit.io/GotoLink/Links/Tarek/Tarek-Logoico.ico" type="image/x-icon">
+<style>
+  :root{
+  --accent: rgba(255, 255, 255, 0.75); 
+  --accent-hover: rgba(255, 255, 255, 0.9);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%; width:100%; overflow-x:hidden;}
+
+body {
+  background-color: #ffffff; /* جعل الخلفية بيضاء بالكامل */
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #1d4795;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px; 
+  position: relative;
+  padding: 20px 0;
+}
+
+/* ==========================================================================
+   هندسة وبناء الخلفية المتحركة باللوجو المكرر (Logo Pattern Marquee)
+   ========================================================================== */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 2vh 0;
+  pointer-events: none; /* لمنع التداخل مع الضغط على الروابط */
+  transform: rotate(-12deg) scale(1.3); /* ميلان الباترن بشكل جمالي */
+  opacity: 0.09; /* درجة شفافية اللوجوهات في الخلفية لضمان راحة العين */
+}
+
+/* الصفوف العامة للباترن */
+.marquee-row {
+  display: flex;
+  width: 200%; /* ضعف العرض لحركة انسيابية دون انقطاع */
+  white-space: nowrap;
+  align-items: center;
+}
+
+/* محتوى الصف الذي يحمل اللوجوهات */
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 60px; /* المسافة بين كل لوجو والآخر */
+  padding-right: 60px;
+}
+
+/* تنسيق وحجم اللوجو المتحرك في الخلفية */
+.marquee-content img {
+  height: 55px; /* حجم مناسب ومتناسق للوجوهات الخلفية */
+  width: auto;
+  object-fit: contain;
+}
+
+/* حركة الصف الأول والثالث (إلى اليسار) */
+.move-left .marquee-content {
+  animation: scrollLeft 30s linear infinite;
+}
+
+/* حركة الصف الثاني والرابع (إلى اليمين) */
+.move-right .marquee-content {
+  animation: scrollRight 30s linear infinite;
+}
+
+/* ميكانيكية الانيميشن اللانهائي */
+@keyframes scrollLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+/* ==========================================================================
+   المستطيل الزجاجي والعناصر الأساسية
+   ========================================================================== */
+  .wrap{
+    position:relative;
+    z-index:5;
+    width: 100%;
+    max-width: 450px; 
+    text-align:center;
+    padding: 40px 35px; 
+    zoom: 0.85; 
+    -moz-transform: scale(0.85); 
+    
+    /* مظهر زجاجي متزن يعزل العناصر بشكل ممتاز فوق الخلفية البيضاء */
+    background: radial-gradient(ellipse at center, rgba(245,247,251,0.85) 0%, rgba(245,247,251,0.65) 50%, rgba(245,247,251,0.3) 80%, rgba(245,247,251,0) 100%);
+    
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  
+  .profile-pic{
+    width:140px;height:140px;border-radius:50%;object-fit:cover;
+    border:4px solid rgba(29, 71, 149, 0.1);
+    box-shadow:0 8px 30px rgba(29, 71, 149, 0.15);
+    margin:0 auto 18px;display:block;
+  }
+
+  .links{display:flex;flex-direction:column;gap:12px;align-items:center}
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 340px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: var(--accent);
+  color: #1d4795; 
+  text-decoration: none;
+  font-weight: 700; 
+  transition: transform .18s ease, background .18s ease, box-shadow .18s;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(29, 71, 149, 0.15); 
+  box-shadow: 0 4px 15px rgba(29, 71, 149, 0.05);
+}
+
+.link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(29, 71, 149, 0.15);
+  background: var(--accent-hover);
+}
+  .icon{width:22px;height:22px;flex:0 0 22px;color:#1d4795; display: flex; align-items: center; justify-content: center; font-size: 18px;}
+  .label{flex:1;text-align:center}
+
+.link.location:hover { background: rgba(234, 67, 53, 0.15); color: #EA4335; border-color: rgba(234, 67, 53, 0.3); }
+.link.location:hover .icon i { color: #EA4335; }
+.link.whatsapp:hover { background: rgba(37, 211, 102, 0.15); color: #25D366; border-color: rgba(37, 211, 102, 0.3); }
+.link.whatsapp:hover .icon i { color: #25D366; }
+.link.phone:hover { background: rgba(52, 183, 241, 0.15); color: #34b7f1; border-color: rgba(52, 183, 241, 0.3); }
+.link.phone:hover .icon i { color: #34b7f1; }
+.link.facebook:hover { background: rgba(24, 119, 242, 0.15); color: #1877F2; border-color: rgba(24, 119, 242, 0.3); }
+.link.facebook:hover .icon i { color: #1877F2; }
+.link.instagram:hover { background: rgba(225, 48, 108, 0.15); color: #E1306C; border-color: rgba(225, 48, 108, 0.3); }
+.link.instagram:hover .icon i { color: #E1306C; }
+.link.tiktok:hover { background: rgba(0, 0, 0, 0.08); color: #000000; border-color: rgba(0, 0, 0, 0.2); }
+.link.tiktok:hover .icon i { color: #000000; }
+.link.instapay:hover { background: rgba(138, 31, 136, 0.12); color: #8a1f88; border-color: rgba(138, 31, 136, 0.25); }
+.link.instapay:hover .icon i { color: #8a1f88; }
+
+  footer.footer{margin-top:28px;color:rgba(0, 0, 0, 0.7);font-size:9px}
+  footer.footer a{color:inherit;text-decoration:underline}
+
+  .social-icons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+  }
+  .social-icons a {
+  color: #1d4795; 
+  font-size: 22px;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.social-icons a:hover { transform: scale(1.2); }
+.social-icons a.location:hover { color: #EA4335; }
+.social-icons a.whatsapp:hover { color: #25D366; }
+.social-icons a.phone:hover { color: #34b7f1; }
+.social-icons a.facebook:hover { color: #1877F2; }
+.social-icons a.instagram:hover { color: #E1306C; }
+.social-icons a.tiktok:hover { color: #000000; }
+
+  @media(max-width:420px){
+    .wrap{ padding-bottom:40px; padding-top:40px; max-width: 92%; padding-left: 20px; padding-right: 20px; zoom: 0.85; }
+    .link{max-width:100%;}
+    .profile-pic{width:120px;height:120px}
+  }
+  .info-section {
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 26px; 
+    font-weight: 900;
+    color: #1d4795; 
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #222; 
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.tagline span {
+    color: #ff6a00; 
+    font-weight: 800;
+}
+
+.description {
+    font-size: 12px;
+    color: #333;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0.9;
+    position: relative;
+    font-weight: 600;
+}
+
+.description::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: #ff6a00;
+    margin: 8px auto 0;
+    border-radius: 2px;
+}
+
+/* شبكة اللغات المنظمة (6 في كل صف) */
+.lang-container {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-width: 340px;
+    margin: 0 auto 20px;
+}
+.lang-btn {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 6px 2px;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    width: 100%;
+}
+.lang-btn:hover { background: rgba(29, 71, 149, 0.1); transform: translateY(-3px); }
+.lang-btn img { width: 26px; height: 16px; border-radius: 2px; object-fit: cover; }
+.lang-btn span { font-size: 9px; font-weight: bold; margin-top: 3px; color: #1d4795; }
+
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- طبقة اللوجوهات المتحركة اللانهائية في الخلفية البيضاء -->
+  <div class="animated-bg">
+    <!-- الصف الأول يتجه لليسار -->
+    <div class="marquee-row move-left">
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+    </div>
+    
+    <!-- الصف الثاني يتجه لليمين -->
+    <div class="marquee-row move-right">
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+    </div>
+
+    <!-- الصف الثالث يتجه لليسار -->
+    <div class="marquee-row move-left">
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+    </div>
+
+    <!-- الصف الرابع يتجه لليمين -->
+    <div class="marquee-row move-right">
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+      <div class="marquee-content">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+        <img src="https://ik.imagekit.io/GotoLink/Links/Tarek/agtechlogo.png">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <img class="profile-pic" src="https://ik.imagekit.io/GotoLink/Links/Tarek/TarekLogopng.png" alt="AG Tech" />
+    
+    <div class="info-section">
+        <h1 id="txt-title">AG Tech</h1>
+        <p class="tagline" id="txt-tagline"><span>For Integrated Solutions Xerox - HP - Epson</span></p>
+        <p class="description" id="txt-desc">Union is Strength</p>
+    </div>
+
+    <div class="lang-container">
+        <button class="lang-btn" onclick="setLang('en')"><img src="https://flagcdn.com/w40/gb.png"><span>EN</span></button>
+        <button class="lang-btn" onclick="setLang('ar')"><img src="https://flagcdn.com/w40/eg.png"><span>AR</span></button>
+        <button class="lang-btn" onclick="setLang('nl')"><img src="https://flagcdn.com/w40/nl.png"><span>NL</span></button>
+        <button class="lang-btn" onclick="setLang('fa')"><img src="https://flagcdn.com/w40/af.png"><span>FA</span></button>
+        <button class="lang-btn" onclick="setLang('fr')"><img src="https://flagcdn.com/w40/fr.png"><span>FR</span></button>
+        <button class="lang-btn" onclick="setLang('de')"><img src="https://flagcdn.com/w40/de.png"><span>DE</span></button>
+        
+        <button class="lang-btn" onclick="setLang('tr')"><img src="https://flagcdn.com/w40/tr.png"><span>TR</span></button>
+        <button class="lang-btn" onclick="setLang('es')"><img src="https://flagcdn.com/w40/es.png"><span>ES</span></button>
+        <button class="lang-btn" onclick="setLang('ru')"><img src="https://flagcdn.com/w40/ru.png"><span>RU</span></button>
+        <button class="lang-btn" onclick="setLang('it')"><img src="https://flagcdn.com/w40/it.png"><span>IT</span></button>
+        <button class="lang-btn" onclick="setLang('pl')"><img src="https://flagcdn.com/w40/pl.png"><span>PL</span></button>
+        <button class="lang-btn" onclick="setLang('uk')"><img src="https://flagcdn.com/w40/ua.png"><span>UK</span></button>
+    </div>
+
+    <nav class="links">
+      
+      <a class="link location" href="https://maps.app.goo.gl/8RvTE2iQGPrMqVxb7?g_st=ic" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fas fa-location-dot"></i></div>
+          <span class="label" id="btn-loc">Our Location</span>
+      </a>
+
+      <a class="link facebook" href="https://www.facebook.com/share/1BAymyaF7H/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fab fa-facebook-f"></i></div>
+          <span class="label" id="btn-fb">Facebook</span>
+      </a>
+
+      <a class="link instagram" href="https://www.instagram.com/ag_tech_integrated_solutions?igsh=eThjNGlmZWNtZDdu" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fab fa-instagram"></i></div>
+          <span class="label" id="btn-ig">Instagram</span>
+      </a>
+
+      <a class="link tiktok" href="https://www.tiktok.com/@agtech66?_r=1&_t=ZS-96UabVjiPO4=" target="_blank" rel="noopener noreferrer">
+          <div class="icon"><i class="fab fa-tiktok"></i></div>
+          <span class="label" id="btn-tk">TikTok</span>
+      </a>
+
+      <a class="link whatsapp" href="https://wa.me/+201090411611" target="_blank">
+          <div class="icon"><i class="fab fa-whatsapp"></i></div>
+          <span class="label" id="btn-wa">WhatsApp</span>
+      </a>
+
+      <a class="link phone" href="tel:01090411611">
+          <div class="icon"><i class="fas fa-phone"></i></div>
+          <span class="label" id="btn-sales">Sales: 01090411611</span>
+      </a>
+
+      <a class="link phone" href="tel:01024555010">
+          <div class="icon"><i class="fas fa-wrench"></i></div>
+          <span class="label" id="btn-maintenance">Maintenance: 01024555010</span>
+      </a>
+
+      <div class="link instapay">
+          <div class="icon"><i class="fas fa-credit-card"></i></div>
+          <span class="label" id="btn-instapay">InstaPay: 01090411611</span>
+      </div>
+
+    </nav>
+
+    <div class="social-icons">
+        <a href="https://maps.app.goo.gl/8RvTE2iQGPrMqVxb7?g_st=ic" target="_blank" class="location"><i class="fas fa-location-dot"></i></a>
+        <a href="https://www.facebook.com/share/1BAymyaF7H/?mibextid=wwXIfr" target="_blank" class="facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/ag_tech_integrated_solutions?igsh=eThjNGlmZWNtZDdu" target="_blank" class="instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@agtech66?_r=1&_t=ZS-96UabVjiPO4=" target="_blank" class="tiktok"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/+201090411611" target="_blank" class="whatsapp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> GoLink Design</p>
+    <p><a href="https://wa.me/+201281358100" target="_blank">Contact Creator</a></p>
+  </footer>
+  </div>
+
+<script>
+const translations = {
+    en: {
+        title: "AG Tech", tagline: "<span>For Integrated Solutions Xerox - HP - Epson</span>", desc: "Union is Strength",
+        loc: "Our Location", wa: "WhatsApp", sales: "Sales: 01090411611", maintenance: "Maintenance: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    ar: {
+        title: "AG Tech", tagline: "<span>للحلول المتكاملة Xerox - HP - Epson</span>", desc: "الاتحاد قوة",
+        loc: "موقعنا على الخريطة", wa: "واتساب", sales: "المبيعات: 01090411611", maintenance: "الصيانة: 01024555010", instapay: "انستاباي: 01090411611", dir: "rtl"
+    },
+    nl: {
+        title: "AG Tech", tagline: "<span>Voor Geïntegreerde Oplossingen Xerox - HP - Epson</span>", desc: "Eendracht Maakt Macht",
+        loc: "Onze Locatie", wa: "WhatsApp", sales: "Verkoop: 01090411611", maintenance: "Onderhoud: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    fa: {
+        title: "AG Tech", tagline: "<span>برای راهکارهای یکپارچه Xerox - HP - Epson</span>", desc: "اتحاد قدرت است",
+        loc: "موقعیت ما", wa: "واتساп", sales: "فروش: 01090411611", maintenance: "پشتیبانی: 01024555010", instapay: "انستابای: 01090411611", dir: "rtl"
+    },
+    fr: {
+        title: "AG Tech", tagline: "<span>Pour Solutions Intégrées Xerox - HP - Epson</span>", desc: "L'union Fait la Force",
+        loc: "Notre Emplacement", wa: "WhatsApp", sales: "Ventes: 01090411611", maintenance: "Maintenance: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    de: {
+        title: "AG Tech", tagline: "<span>Für Integrierte Lösungen Xerox - HP - Epson</span>", desc: "Einigkeit Macht Stark",
+        loc: "Unser Standort", wa: "WhatsApp", sales: "Verkauf: 01090411611", maintenance: "Wartung: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    tr: {
+        title: "AG Tech", tagline: "<span>Entegre Çözümler İçin Xerox - HP - Epson</span>", desc: "Birlikten Kuvvet Doğar",
+        loc: "Konumumuz", wa: "WhatsApp", sales: "Satış: 01090411611", maintenance: "Bakım: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    es: {
+        title: "AG Tech", tagline: "<span>Para Soluciones Integradas Xerox - HP - Epson</span>", desc: "La Unión Hace la Fuerza",
+        loc: "Nuestra Ubicación", wa: "WhatsApp", sales: "Ventas: 01090411611", maintenance: "Mantenimiento: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    ru: {
+        title: "AG Tech", tagline: "<span>Для комплексных решений Xerox - HP - Epson</span>", desc: "В единении сила",
+        loc: "Наше Расположение", wa: "WhatsApp", sales: "Продажи: 01090411611", maintenance: "Обслуживание: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    it: {
+        title: "AG Tech", tagline: "<span>Per Soluzioni Integrate Xerox - HP - Epson</span>", desc: "L'union Fa la Forza",
+        loc: "La Nostra Posizione", wa: "WhatsApp", sales: "Vendite: 01090411611", maintenance: "Manutenzione: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    pl: {
+        title: "AG Tech", tagline: "<span>Dla Zintegrowanych Rozwiązań Xerox - HP - Epson</span>", desc: "W Jedności Siła",
+        loc: "Nasza Lokalizacja", wa: "WhatsApp", sales: "Sprzedaż: 01090411611", maintenance: "Serwis: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    },
+    uk: {
+        title: "AG Tech", tagline: "<span>Для комплексних рішень Xerox - HP - Epson</span>", desc: "В єднанні сила",
+        loc: "Наша Локація", wa: "WhatsApp", sales: "Продажі: 01090411611", maintenance: "Обслуговування: 01024555010", instapay: "InstaPay: 01090411611", dir: "ltr"
+    }
+};
+
+function setLang(lang) {
+    const data = translations[lang];
+    document.getElementById('txt-title').innerText = data.title;
+    document.getElementById('txt-tagline').innerHTML = data.tagline;
+    document.getElementById('txt-desc').innerText = data.desc;
+    document.getElementById('btn-loc').innerText = data.loc;
+    document.getElementById('btn-wa').innerText = data.wa;
+    document.getElementById('btn-sales').innerText = data.sales;
+    document.getElementById('btn-maintenance').innerText = data.maintenance;
+    document.getElementById('btn-instapay').innerText = data.instapay;
+    
+    // إلغاء تحويل اتجاه الجسم (body dir) لضمان ثبات اتجاه حركة اللوجوهات الهندسية بالخلفية
+}
+
+// 1. تحديث السنة تلقائياً في الفوتر
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// 2. تشغيل اللغة الإنجليزية كأولوية أساسية فور فتح الصفحة
+setLang('en');
+</script>
+</body>
+</html>
